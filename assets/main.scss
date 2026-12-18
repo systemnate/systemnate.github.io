@@ -1,0 +1,64 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@import "minima";
+
+// Dark mode follows the visitor's system setting. Minima 2.5 compiles its
+// colors to fixed values, so they are overridden here rather than switched.
+$dark-bg: #16181d;
+$dark-text: #d8dce3;
+$dark-muted: #9aa3b0;
+$dark-border: #343a45;
+$dark-link: #7db4ff;
+$dark-code-bg: #1e222a;
+
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+
+  body { color: $dark-text; background-color: $dark-bg; }
+
+  a { color: $dark-link; }
+  a:visited { color: #b69cf0; }
+  a:hover { color: #a9cdff; }
+
+  .site-header { border-top-color: $dark-border; border-bottom-color: $dark-border; }
+  .site-title, .site-title:visited { color: $dark-text; }
+  .site-nav .page-link { color: $dark-text; }
+  .site-nav .menu-icon > svg path { fill: $dark-muted; }
+  .site-nav { background-color: $dark-bg; border-color: $dark-border; }
+  .site-footer { border-top-color: $dark-border; }
+
+  .post-meta, .site-footer, .footer-heading, .contact-list, .social-media-list { color: $dark-muted; }
+  .social-media-list .svg-icon path, .svg-icon path { fill: $dark-muted; }
+
+  blockquote { color: $dark-muted; border-left-color: $dark-border; }
+  hr, table, table th, table td { border-color: $dark-border; }
+  table tr:nth-child(even) { background-color: $dark-code-bg; }
+  table th { background-color: $dark-code-bg; }
+
+  pre, code { background-color: $dark-code-bg; border-color: $dark-border; }
+  .highlight, .highlighter-rouge .highlight { background: $dark-code-bg; }
+
+  // Syntax highlighting (Rouge token classes), a dark palette.
+  .highlight {
+    color: $dark-text;
+    .c, .cm, .c1, .cs { color: #7f8a99; font-style: italic; }
+    .cp { color: #9aa3b0; }
+    .err { color: #ff8a8a; background-color: transparent; }
+    .k, .kc, .kd, .kp, .kr, .kn, .o, .ow { color: #ff9ac1; }
+    .kt { color: #7dcfff; }
+    .m, .mf, .mh, .mi, .mo, .il { color: #f6c177; }
+    .s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss { color: #a6e3a1; }
+    .na { color: #7dcfff; }
+    .nb, .bp { color: #7db4ff; }
+    .nc, .nn, .no, .nd { color: #f9e2af; }
+    .nf, .nl { color: #89b4fa; }
+    .nv, .vc, .vg, .vi { color: #f5c2e7; }
+    .nt { color: #ff9ac1; }
+    .gd { color: #ffb4b4; background-color: #3a1d1d; }
+    .gi { color: #b4f0b4; background-color: #1d3a24; }
+    .gh, .gu, .go, .gp { color: $dark-muted; }
+    .gr, .gt { color: #ff8a8a; }
+  }
+}

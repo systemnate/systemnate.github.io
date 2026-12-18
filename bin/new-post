@@ -1,0 +1,36 @@
+#!/usr/bin/env ruby
+# Usage: bin/new-post "My title"            creates _drafts/my-title.markdown
+#        bin/new-post --publish "My title"  creates _posts/YYYY-MM-DD-my-title.markdown
+require "time"
+
+publish = ARGV.delete("--publish")
+title = ARGV.join(" ").strip
+abort "Usage: bin/new-post [--publish] \"Post title\"" if title.empty?
+
+slug = title.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-|-\z/, "")
+abort "Title has no letters or digits to build a filename from." if slug.empty?
+
+now = Time.now
+root = File.expand_path("..", __dir__)
+path =
+  if publish
+    File.join(root, "_posts", "#{now.strftime('%Y-%m-%d')}-#{slug}.markdown")
+  else
+    File.join(root, "_drafts", "#{slug}.markdown")
+  end
+abort "#{path} already exists." if File.exist?(path)
+
+Dir.mkdir(File.dirname(path)) unless Dir.exist?(File.dirname(path))
+File.write(path, <<~POST)
+  ---
+  layout: post
+  title: #{title.inspect}
+  date: #{now.strftime('%Y-%m-%d %H:%M:%S %z')}
+  ---
+
+  First paragraph, shown as the excerpt on the home page.
+
+  <!--more-->
+
+POST
+puts path.delete_prefix("#{root}/")
