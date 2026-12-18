@@ -12,7 +12,9 @@ Our 15-year-old dog, Cali, has been battling congestive heart failure. Her
 recent struggles left us unsure whether we could, or even should, step away to
 participate in the race that held such significance for me. Ultimately, we had
 our friend Lisa and Denay's Mom, Darla, check on the dogs a couple of times
-(and we checked in on her and Maggie remotely), and Cali did pretty well. 
+(and we checked in on her and Maggie remotely), and Cali did pretty well.
+
+<!--more-->
 
 Whiterock Ultra occupies a special place in my heart, not just because I ran my
 first ultra-marathon there but also because I live less than two hours away
